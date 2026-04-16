@@ -39,7 +39,7 @@ const RowComponent: React.FC<RowProps & { data: User[] }> = ({ index, style, dat
           {col.key === "serial" ? (
             <strong>{index + 1}</strong>
           ) : (
-            <span>{(row as any)[col.key]}</span>
+            <span>{row[col.key as keyof User]}</span>
           )}
         </div>
       ))}
